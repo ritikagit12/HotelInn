@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      height: 85px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 100%;
+      padding: 0 30px;
+      padding-top: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #6d4c41;
+      font-family: 'Georgia', serif;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .flag {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-family: Georgia, serif;
+      font-size: larger;
+      color: #333;
+      gap: 5px;
+    }
+
+    .flag-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      background-color: #f5e9e3;
+      border: 1px solid #765825;
+      border-radius: 30px;
+      padding: 8px 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #4caf50;
+      margin-right: 12px;
+    }
+
+    .profile-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .profile-details h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .profile-details .role {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .profile-details .email {
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #f3e8dd;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 100px;
+      z-index: 999;
+      border-right: 1px solid #c9b6a3;
+    }
+
+    .sidebar a {
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #333;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #e0d0c0;
+    }
+
+    .open-btn {
+      font-size: 24px;
+      cursor: pointer;
+      color: #6d4c41;
+      margin-left: 20px;
+    }
+
+    .carousel-container {
+      max-width: 80%;
+      aspect-ratio: 16/9;
+      margin: 20px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      transform: translateY(-50%);
+      z-index: 1;
+      transition: 0.3s;
+    }
+
+    .prev:hover, .next:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+}
+.close-btn:hover {
+  color: #6d4c41;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <a href="javascript:void(0)" class="close-btn" onclick="toggleSidebar()">&times;</a>
+  <a href="#" onclick="navigateTo('room-inventory.html')"><i class="fa fa-bed"></i> Room Inventory</a>
+  <a href="#" onclick="navigateTo('check_booking.html')"><i class="fa fa-calendar-check"></i> Check Booking</a>
+  <a href="#" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div style="display: flex; align-items: center;">
+      <span class="open-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></span>
+      <div class="logo" style="margin-left: 10px;">Hotel In</div>
+    </div>
+
+    <div class="right-section">
+      <div class="flag">
+        <img src="images/flag.png" class="flag-circle" />
+        INR
+      </div>
+
+      <div class="profile-card">
+        <img src="https://www.shutterstock.com/image-vector/businessman-icon-logo-isolated-sign-260nw-2196117731.jpg" class="avatar" />
+        <div class="profile-details">
+          <h4 id="staffName">Loading...</h4>
+          <p class="role" id="staffRole">Loading...</p>
+          <p class="email" id="staffEmail">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Carousel -->
+<div class="carousel-container">
+  <div class="carousel-slide fade"><img src="images/slide5.avif" alt="Room 1"></div>
+  <div class="carousel-slide fade"><img src="images/slide2.jpg" alt="Room 2"></div>
+  <div class="carousel-slide fade"><img src="images/slide3.avif" alt="Room 3"></div>
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<!-- JS -->
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.width = sidebar.style.width === "250px" ? "0" : "250px";
+  }
+
+  function navigateTo(page) {
+    window.location.href = `/${page}`;
+  }
+
+  async function logout() {
+  try {
+    const res = await fetch('/api/logout', {
+      method: 'GET',
+      credentials: 'include' // send session cookie
+    });
+
+    if (!res.ok) throw new Error("Logout failed");
+
+    localStorage.removeItem('userId');
+    window.location.href = '/index.html';
+  } catch (err) {
+    alert("Error during logout");
+    console.error(err);
+  }
+}
+
+  // Auto slideshow
+  let slideIndex = 0;
+  let slides = document.getElementsByClassName("carousel-slide");
+  let timer;
+
+  function showSlides() {
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+    slides[slideIndex - 1].style.display = "block";
+    timer = setTimeout(showSlides, 2500);
+  }
+
+  function plusSlides(n) {
+    clearTimeout(timer);
+    slideIndex += n - 1;
+    showSlides();
+  }
+
+  document.querySelector('.carousel-container').addEventListener('mouseover', () => clearTimeout(timer));
+  document.querySelector('.carousel-container').addEventListener('mouseleave', showSlides);
+
+  showSlides();
+
+  // Load staff data
+  window.addEventListener('DOMContentLoaded', async () => {
+    const userId = localStorage.getItem('userId');
+    if (!userId || userId === 'undefined') {
+      alert("User not found! Please log in again.");
+      window.location.href = '/index.html';
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/user/${userId}`);
+      const contentType = res.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) throw new Error("Invalid response");
+
+      const user = await res.json();
+      document.getElementById('staffName').textContent = user.name;
+      document.getElementById('staffEmail').textContent = user.email;
+      document.getElementById('staffRole').textContent = user.role;
+    } catch (err) {
+      console.error("Failed to fetch profile", err);
+      alert("Could not load profile. Please log in again.");
+      localStorage.removeItem('userId');
+      window.location.href = '/index.html';
+    }
+  });
+</script>
+</body>
+</html>

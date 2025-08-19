@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete UPI Payment</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f7f3;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #4a3f35;
+      margin-bottom: 10px;
+    }
+
+    #link {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      margin: 20px 0;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #qr {
+      margin-top: 20px;
+    }
+
+    #upiId {
+      background: #eee;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #777;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔐 Complete Your Payment</h2>
+  <p>Click the button below to pay via UPI:</p>
+
+  <a id="link" href="#">Pay Now via UPI</a>
+
+  <div id="qr">
+    <p>Or scan this QR code using any UPI app:</p>
+    <img id="qrImage" src="" width="220" alt="UPI QR Code">
+  </div>
+
+  <p class="note">UPI ID: <span id="upiId">yourupi@bank</span></p>
+
+  <p class="note">If nothing happens on click, please scan the QR using GPay, PhonePe, or Paytm.</p>
+
+  <script>
+    const amount = window.location.pathname.split("/").pop();
+    const upiId = "yourupi@bank"; // 🔁 Replace this with your real UPI ID
+    const upiLink = `upi://pay?pa=${upiId}&pn=HotelIn&am=${amount}&cu=INR&tn=Room%20Booking`;
+
+    document.getElementById('link').href = upiLink;
+
+    // Generate QR using Google Chart API
+    const qr = `https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=${encodeURIComponent(upiLink)}`;
+    document.getElementById('qrImage').src = qr;
+
+    // Auto redirect on mobile
+    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      window.location.href = upiLink;
+    }
+
+    // Show correct UPI ID
+    document.getElementById('upiId').textContent = upiId;
+  </script>
+
+</body>
+</html>

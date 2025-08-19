@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Room - Rupal Residency</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background-color: #fefaf5;
+      color: #333;
+    }
+
+    .header {
+      background-color: #b38b59;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .room-banner img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .room-details {
+      padding: 40px 60px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .room-details h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #b38b59;
+    }
+
+    .icons {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .icons i {
+      margin-right: 15px;
+      color: #b38b59;
+    }
+
+    .room-description {
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .booking-box {
+      margin-top: 40px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .booking-box h3 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #b38b59;
+    }
+
+    .booking-box button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #b38b59;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .booking-box button:hover {
+      background-color: #926f40;
+    }
+
+   
+ .main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #7d4f27;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links li + li::before {
+      content: "|";
+      color: #aaa;
+      margin-right: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* Mobile Toggle Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 120px;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        padding: 15px 20px;
+        display: none;
+        min-width: 160px;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links li + li::before {
+        content: none;
+      }
+
+      .nav-links a {
+        padding: 8px 0;
+        width: 100%;
+      }
+    }
+
+    .nav-links a:hover {
+      color: #b38b59;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+       margin-right: 40px; /* Shift left by reducing right margin */
+    }
+
+    .btn:hover {
+      background-color: #a17844;
+    }
+
+
+    .btn {
+      height: 50px;
+      width: 20px;
+      padding: 10px 20px;
+      background-color: #b68c62;
+      color: white;
+      font-weight: bold;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size:medium;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+    }
+
+    .btn-large {
+      height: 60px;
+      width: 400px;
+      font-size: large;
+    }
+
+    .btn:hover{
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .section-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      border-top: 1px solid #ccc;
+      background-color: #fff;
+    }
+
+    .nav-links a {
+      margin-right: 30px;
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:last-child {
+      margin-right: 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #b38b59;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b38b59;
+    }
+
+    #signupBtn,
+    #openLoginBtn {
+      background-color: #b28a5d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin: 5px;
+    }
+
+    #signupBtn:hover,
+    #openLoginBtn:hover {
+      background-color: #a0774f;
+    }
+
+
+@media (max-width: 768px) {
+      .room-details {
+        padding: 20px;
+      }
+
+      .room-details h1 {
+        font-size: 28px;
+      }
+
+      .room-description {
+        font-size: 16px;
+      }
+    }
+
+.swiper {
+  width: 100%;
+  padding: 40px 20px; /* top-bottom and left-right padding */
+  background-color: #baa670;
+  box-sizing: border-box;
+}
+
+.swiper-wrapper {
+  display: flex;
+  gap: 20px; /* spacing between slides */
+  padding: 0 10px; /* inner padding to align content better */
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center; /* center image inside slide */
+  align-items: center;
+  transition: transform 0.5s ease;
+}
+
+.swiper-slide img {
+  width: 100%;
+  max-width: 500px; /* Limit image size on large screens */
+  height: 400px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.room-section {
+  display: flex;
+  
+  align-items: center; /* Vertically center the image and text */
+  gap: 20px; /* Space between image and content */
+}
+
+.room-image img {
+  width: 500px; /* Adjust size as needed */
+  height: auto;
+  border-radius: 8px; /* Optional: rounded corners */
+  padding-left: 10px;
+  padding-top: 30px;
+  top: 90px;
+}
+.room-details {
+        padding: 20px;
+      }
+
+      .room-details h1 {
+        font-size: 32px;
+      }
+
+      .room-description {
+        font-size: 20px;
+      }
+    
+
+/* Optional: style icons and button */
+.icons i {
+  margin-right: 8px;
+  color: #555;
+}
+
+.booking-box button {
+  background-color: #48494a;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.booking-box button:hover {
+  background-color: #56595b;
+}
+.booking-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #fdfbf8;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  max-width: 700px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.room-details,
+.pricing-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #d6c087;
+  padding: 10px 16px;
+  color: #d6c087;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #f4ecd4;
+}
+
+.btn-filled {
+  background: #d6c087;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-filled:hover {
+  background: #bda460;
+}
+
+.pricing-details p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.pricing-details del {
+  color: #555;
+}
+
+.pricing-details strong {
+  color: #000;
+  font-size: 18px;
+}
+
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 5% auto;
+  padding: 30px;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.modal-grid h3 {
+  border-left: 3px solid orange;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+.modal-grid ul {
+  list-style: disc inside;
+  color: #555;
+  padding-left: 10px;
+}
+
+#recommeded h1{
+    padding-left: 10px;
+    font-size: 30px;
+}
+
+.room-cards {
+  display: flex;
+  justify-content: left;
+  gap: 30px;
+  padding-left: 10px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.room-card {
+  position: relative;
+  width: 480px;
+  height:300px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+}
+
+.room-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Card hover effect */
+.room-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Image zoom on hover */
+.room-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Overlay room-info on image */
+.room-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5); /* dark transparent background */
+  color: #fff;
+  padding: 10px 15px;
+  text-align: center;
+}
+
+.room-info h3 {
+  font-size: 22px;
+  margin: 5px 0;
+  color: #fff;
+}
+
+.room-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.icons {
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 5px;
+  color: #fff;
+}
+.reserve-tag {
+  position: absolute;
+  top: 90px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  font-weight: bold;
+  padding: 5px 10px;
+  transform: rotate(90deg);
+  transform-origin: top right;
+  font-size: 12px;
+  z-index: 1;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.butn {
+  padding: 10px;
+  background-color: #2b8a3e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .room-section {
+    flex-direction: column;
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .room-image {
+    width: 100%;
+    text-align: center;
+  }
+
+  .room-image img {
+    width: 90%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .room-details {
+    padding: 10px;
+    text-align: left;
+  }
+
+  .room-details h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .room-description {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .booking-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .room-cards {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .room-card {
+    width: 100%;
+    height: auto;
+  }
+
+  .room-card img {
+    height: 250px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .popup-content {
+    width: 90%;
+    padding: 20px;
+  }
+}
+/* Modal content box */
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 20px 30px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    /* Close button */
+    .close-btn {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover,
+    .close-btn:focus {
+      color: black;
+      text-decoration: none;
+    }
+
+    /* Form styling */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #007BFF;
+    }
+
+    .submit-btn {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #8a5a17;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #55360b;
+    }
+
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <div class="left-section">
+    <div class="logo">Hotel In</div>
+  </div>
+
+  <div class="right-section">
+   
+    <div class="auth-buttons">
+      <button id="signupBtn">Sign Up</button>
+      <button id="openLoginBtn">Login</button>  
+    </div>
+  </div>
+</header>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Signup Form</h2>
+      <form id="signupForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Phone No</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="">Select role</option>
+          <option value="guest">Guest</option>
+          <option value="staff">Staff</option>
+        </select>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add login modal HTML somewhere in your index.html -->
+  <div id="loginModal" class="modal" >
+    <div class="modal-content">
+      <span id="closeLogin" class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="loginForm">
+         <label for="email">Email</label>
+        <input type="email" id="loginEmail" placeholder="Email" required />
+
+         <label for="password">Password</label>
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit" class="submit-btn">Login</button>
+
+        <!-- 🔗 Forgot password link -->
+      <div style="text-align: right; margin-top: 10px;">
+        <a href="/forgot-password.html" style="font-size: 14px; color: #b28a5d; text-decoration: none;">
+          Forgot Password?
+        </a>
+      </div>
+      </form>
+      <p id="loginError" style="color:red;"></p>
+    </div>
+  </div>
+ 
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="images/s1.jpg" /></div>
+      <div class="swiper-slide"><img src="images/s2.jpg" /></div>
+      <div class="swiper-slide"><img src="images/s3.jpg" /></div>
+      <div class="swiper-slide"><img src="images/s2.jpg" /></div>
+      <div class="swiper-slide"><img src="images/s2.jpg" /></div>
+    </div>
+     <!-- Navigation buttons -->
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+
+  <!-- Pagination dots -->
+  <div class="swiper-pagination"></div>
+  </div>
+  
+  <div class="room-section">
+    <div class="room-image">
+      <img src="images/s1.jpg" alt="Premium Room" />
+    </div>
+  
+  <div class="room-details">
+    <h1>Family Room</h1>
+
+    <div class="icons">
+      <i class="fa fa-bed"></i> King-size Bed
+      <i class="fa fa-wifi"></i> Free Wi-Fi
+      <i class="fa fa-car"></i> Free Parking
+      <i class="fa fa-phone"></i> Room Service
+    </div>
+
+    <div class="room-description">
+     <p>
+  Experience luxury in our Family Room at Hotel Inn. Thoughtfully designed with a perfect balance of traditional charm and modern elegance, this room features spacious interiors, tasteful décor, and all the comforts you need for a relaxing stay.
+</p>
+<p>
+  Enjoy serene views, a plush king-size bed, high-speed internet, and attentive room service. Ideal for couples, business travelers, or families looking for both comfort and convenience.
+</p>
+
+    </div>
+
+  </div>
+  <div class="booking-container">
+    <div class="room-details">
+      <p>📏 340-360 Sq. ft.</p>
+      <p>👤 Up to 4 guests</p>
+      <button class="btn-outline">Amenities & Services</button>
+      <!-- Modal -->
+<div id="amenitiesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      
+      <div class="modal-grid">
+        <div>
+          <h3>BED</h3>
+          <ul>
+            <li>King size</li>
+            <li>Back-support Memory Foam Mattress</li>
+            <li>Down Feather Pillows</li>
+            <li>Luxury Linen</li>
+            <li>Headboard Cushion</li>
+            <li>Microfiber Duvet</li>
+            <li>Hand Knotted Bed-side Rugs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>BATH</h3>
+          <ul>
+            <li>Spa Aqua Shui Bath Amenities</li>
+            <li>Essential Toiletries</li>
+            <li>24 hr. Hot & Cold Water</li>
+            <li>100% Cotton Luxury Towels & Mat</li>
+            <li>‘Soft’ Tap Water</li>
+            <li>Shower Cubicles with Rain Shower</li>
+            <li>Magnifying Mirror & Hair dryer</li>
+          </ul>
+        </div>
+        <div>
+          <h3>ROOM</h3>
+          <ul>
+            <li>High-Speed Fiber Internet</li>
+            <li>Air-conditioning – Warm & Cool with Remote</li>
+            <li>40” smart TV with 500+ channels</li>
+            <li>Bedside Table Phone</li>
+            <li>Tea & Coffee Maker</li>
+          </ul>
+        </div>
+        <div>
+          <h3>SERVICES</h3>
+          <ul>
+            <li>In Room Dining</li>
+            <li>Housekeeping & Turn Down Service</li>
+            <li>Roll-away Extra Bed & Baby Crib</li>
+            <li>Laundry</li>
+            <li>Concierge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+    
+    <div class="pricing-details">
+ <p id="roomPriceText"><strong>Best Available Rate: ₹--*/Night</strong></p>
+      <button class="btn-filled" onclick="window.location.href='i.html'">Book Now</button>
+      <button class="btn-filled" onclick="openPopup()">check Availability</button>
+    </div>
+  </div>
+
+<!-- Popup Dialog -->
+<div id="availabilityPopup" class="popup-overlay">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <div class="search-container">
+      <div class="search-box">
+        <label>🏨 Category</label>
+        <select id="roomCategory">
+          <option value="Premium Room">Premium Room</option>
+          <option value="Executive Room">Executive Room</option>
+          <option value="Suites Room">Suites Room</option>
+          <option value="Family Room">Family Room</option>
+          <option value="Non-AC Room">Non-AC Room</option>
+          <option value="Twin Bed Room">Twin Bed Room</option>
+        </select>
+      </div>
+
+      <div class="search-box">
+        <label>📅 Check-in</label>
+        <input type="date" id="checkInDate" required />
+      </div>
+
+      <div class="search-box">
+        <label>📅 Check-out</label>
+        <input type="date" id="checkOutDate" required />
+      </div>
+
+      <div class="search-box">
+        <label>🛏️ Guests</label>
+        <input type="number" id="guestCount" placeholder="Guests" required />
+      </div>
+
+      <button class="butn" onclick="checkAvailability()">Check Availability</button>
+
+       <div id="availabilityResult" style="margin-top: 10px; font-weight: bold;"></div>
+    </div>
+  </div>
+</div>
+
+  
+  </div>
+  <section id="recommeded">
+    <h1>RECOMMENDED</h1>
+    <div class="room-cards">
+    
+        <!-- Room 2 -->
+         <a href="executive-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s2.jpg" alt="Executive Room">
+          <div class="room-info">
+            <h3>Executive Room</h3>
+            <div class="icons">
+              <i class="fa fa-bed"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-door-closed"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+        </a>
+    
+        <!-- Room 3 -->
+         <a href="suite-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s3.jpg" alt="Suites Room">
+          <div class="room-info">
+            <h3>Suites Room</h3>
+            <div class="icons">
+              <i class="fa fa-couch"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+        </a>
+
+       <a href="non-ac-room.html" class="room-link">
+      <div class="room-card">
+        <div class="reserve-tag">RESERVE</div>
+        <img src="images/s5.png" alt="Non-AC Room">
+        <div class="room-info">
+          <h3>Non-AC Room</h3>
+          <div class="icons">
+            <i class="fa fa-fan"></i>
+            <i class="fa fa-car"></i>
+            <i class="fa fa-phone"></i>
+          </div>
+        </div>
+      </div>
+      </a>
+      </div>
+  </section>
+  <footer style="background-color: #1f1f1f; color: white; padding: 60px 20px; font-family: sans-serif;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto; gap: 40px;">
+      <!-- Hotel Description -->
+      <div style="flex: 1 1 300px;">
+        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">Hotel Inn</h2>
+        <p style="color: #ccc; line-height: 1.6;">
+          Hotel Inn, a blend of luxury and tradition located in the heart of the city and offering unmatched hospitality and timeless memories, is the best boutique hotel in Jaisalmer.
+        </p>
+        <hr style="border-color: #6f6f6f; margin: 20px 0;">
+        <!-- Social Icons -->
+        <div style="display: flex; gap: 15px;">
+          <a href="https://facebook.com" target="_blank" style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/facebook--v1.png"/>
+          </a>
+          <a href="https://instagram.com" target="_blank" style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/instagram-new.png"/>
+          </a>
+          <a href="https://wa.me/1234567890" target="_blank" style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/whatsapp.png"/>
+          </a>
+          <a href="https://tripadvisor.com" target="_blank" style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/tripadvisor.png"/>
+          </a>
+        </div>
+      </div>
+  
+      <!-- Quick Links -->
+      <div style="flex: 1 1 200px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">Quick Links</h3>
+        <ul style="list-style: none; padding: 0; color: #ccc;">
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Terms & Conditions</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Privacy Policy</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Cancellation & Refund</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Disclaimer</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Contact Us</a></li>
+        </ul>
+      </div>
+  
+      <!-- Email Subscription -->
+      <div style="flex: 1 1 300px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">You’ve Any Question?</h3>
+        <p style="color: #ccc; margin-bottom: 15px;">Sign up now to get daily latest news & updates from us</p>
+      </div>
+    </div>
+  
+    <!-- Footer Bottom -->
+    <div style="margin-top: 40px; text-align: center; font-size: 14px; color: #aaa; border-top: 1px solid #333; padding-top: 20px;">
+      © 2024 Hotel Inn. All Rights Reserved.
+      <br>
+      <span style="font-size: 13px;">By: Indi Authority Marketing</span>
+    </div>
+  </footer>
+  
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+ // === Signup Modal ===
+    const signupModal = document.getElementById("signupModal");
+    const signupBtn = document.getElementById("signupBtn"); // Add this button in HTML
+    const closeSignup = document.getElementById("closeModal");
+
+    if (signupBtn && signupModal) {
+      signupBtn.onclick = () => signupModal.style.display = "block";
+    }
+
+    if (closeSignup) {
+      closeSignup.onclick = () => signupModal.style.display = "none";
+    }
+
+    // === Login Modal ===
+    const loginModal = document.getElementById("loginModal");
+    const openLoginBtn = document.getElementById("openLoginBtn"); // Add this button in HTML
+    const closeLogin = document.getElementById("closeLogin");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    if (openLoginBtn && loginModal) {
+      openLoginBtn.onclick = () => loginModal.style.display = "block";
+    }
+
+    if (closeLogin) {
+      closeLogin.onclick = () => loginModal.style.display = "none";
+    }
+
+    window.onclick = (event) => {
+      if (event.target === signupModal) signupModal.style.display = "none";
+      if (event.target === loginModal) loginModal.style.display = "none";
+    };
+
+    // Signup Form Submit
+    document.getElementById("signupForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        name: e.target.name.value,
+        email: e.target.email.value,
+        phone: e.target.phone.value,
+        password: e.target.password.value,
+        role: e.target.role.value,
+      };
+
+      try {
+        const response = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert('Signup successful!');
+          signupModal.style.display = "none";
+          e.target.reset();
+        } else {
+          alert('Signup failed: ' + result.message);
+        }
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    };
+
+    // Login Form Submit
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          loginError.textContent = data.error || 'Login failed';
+          return;
+        }
+
+        // ✅ Store userId in localStorage
+localStorage.setItem('userId', data.user._id);
+        alert('Login successful! Welcome ' + data.user.name);
+        loginModal.style.display = 'none';
+
+        if (data.user.role === 'guest') {
+          window.location.href = '/guest-dashboard.html';
+        } else if (data.user.role === 'staff') {
+          localStorage.setItem('userId', data.user.id); 
+          window.location.href = '/staff1-dashboard.html';
+        } else {
+          loginError.textContent = 'Unknown user role!';
+        }
+      } catch (err) {
+        loginError.textContent = 'Server error';
+      }
+    };
+
+     var swiper = new Swiper(".mySwiper", {
+    loop: true,
+    centeredSlides: true,
+    slidesPerView: 1.5,
+    spaceBetween: 0,  // <== No gap between slides
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 2.5,
+      },
+      1024: {
+        slidesPerView: 3,
+      },
+    }
+  });
+  
+  const modal = document.getElementById('amenitiesModal');
+  const openBtn = document.querySelector('.btn-outline');
+  const closeBtn = document.querySelector('.close');
+
+  // Open modal on button click
+  openBtn.addEventListener('click', () => {
+    modal.style.display = 'block';
+  });
+
+  // Close modal on close (×) click
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  // Close modal on outside click
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+
+
+  function openModal() {
+  document.getElementById('amenitiesModal').style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('amenitiesModal').style.display = 'none';
+}
+
+// Optional: Close modal on outside click
+window.onclick = function(event) {
+  const modal = document.getElementById('amenitiesModal');
+  if (event.target == modal) {
+    modal.style.display = 'none';
+  }
+}
+function openPopup() {
+  document.getElementById('availabilityPopup').style.display = 'flex';
+}
+
+function closePopup() {
+  document.getElementById('availabilityPopup').style.display = 'none';
+}
+
+// Check availability function from your code
+async function checkAvailability() {
+  const category = document.getElementById('roomCategory').value;
+  const checkIn = document.getElementById('checkInDate').value;
+  const checkOut = document.getElementById('checkOutDate').value;
+  const guests = document.getElementById('guestCount').value;
+
+  const res = await fetch('/api/booking/check', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category, checkIn, checkOut, guests })
+  });
+
+  const data = await res.json();
+  const resultBox = document.getElementById('availabilityResult');
+
+  if (!res.ok) {
+    resultBox.textContent = data.error || 'Error checking availability.';
+    resultBox.style.color = 'red';
+  } else {
+    resultBox.textContent = data.available
+      ? `✅ ${category} is available!`
+      : `❌ ${category} is not available.`;
+    resultBox.style.color = data.available ? 'green' : 'red';
+  }
+}
+
+async function fetchRoomPrice() {
+    const category = "Family Room"; // change this if it's Executive, Suite, etc.
+    
+    try {
+      const response = await fetch(`/api/inventory/get-price?category=${encodeURIComponent(category)}`);
+      const data = await response.json();
+      
+      if (data.price) {
+        const priceText = document.getElementById('roomPriceText');
+        priceText.innerHTML = `<strong>Best Available Rate: ₹${data.price}*/Night</strong>`;
+      } else {
+        console.error('No price returned:', data);
+      }
+    } catch (err) {
+      console.error("Error fetching room price:", err);
+    }
+  }
+
+  // Call on page load
+  window.addEventListener('DOMContentLoaded', fetchRoomPrice);
+
+  </script>
+  
+</body>
+</html>

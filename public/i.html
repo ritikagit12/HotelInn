@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Room Booking</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #fafafa;
+      padding: 30px;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .left-panel {
+      flex: 2;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .right-panel {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 30px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .form-section {
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .radio-group input {
+      width: auto;
+    }
+
+    .summary-box {
+      background-color: #f2fdf8;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    .summary-box h3 {
+      margin: 0;
+      color: #2e7d32;
+    }
+
+    .total-payable {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2e7d32;
+    }
+
+    .book-btn {
+      width: 100%;
+      background-color: #8d6e63;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .date-block {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .date-box {
+      background: #fef8f6;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      width: 48%;
+    }
+
+    .date-box h4 {
+      margin: 0;
+    }
+
+    .promo-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .promo-group input {
+      flex: 1;
+    }
+
+    .promo-group button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="left-panel">
+      <!-- Contact Details -->
+      <div class="form-section">
+        <h2>📞 Contact Details</h2>
+        <div class="form-group">
+          <label>Email Address*</label>
+          <input type="email" placeholder="Email" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number*</label>
+          <input type="text" placeholder="+91" />
+        </div>
+      </div>
+
+      <!-- Guest Details -->
+      <div class="form-section">
+        <h2>🧍 Guest Details</h2>
+        <div class="radio-group">
+          <label><input type="radio" name="title" checked /> Mr</label>
+          <label><input type="radio" name="title" /> Ms</label>
+        </div>
+        <div class="form-group">
+          <label>First Name*</label>
+          <input type="text" placeholder="First Name" />
+        </div>
+        <div class="form-group">
+          <label>Last Name*</label>
+          <input type="text" placeholder="Last Name" />
+        </div>
+        <div class="form-group">
+          <label>Check-in Date</label>
+          <input type="date" id="checkInDate" onchange="updateBilling()" />
+        </div>
+        <div class="form-group">
+          <label>Check-out Date</label>
+          <input type="date" id="checkOutDate" onchange="updateBilling()" />
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <input type="number" id="guestCount" min="1" value="2" onchange="updateBilling()" />
+        </div>
+        <div class="form-group">
+          <label>Room Category</label>
+          <select id="roomCategory" onchange="updateBilling()">
+            <option disabled selected>Select Category</option>
+            <option value="Premium Room">Premium Room</option>
+            <option value="Executive Room">Executive Room</option>
+            <option value="Suites Room">Suites Room</option>
+            <option value="Family Room">Family Room</option>
+            <option value="Non-AC Room">Non-AC Room</option>
+            <option value="Twin Bed Room">Twin Bed Room</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Rooms</label>
+          <input type="number" id="roomCount" min="1" value="1" onchange="updateBilling()" />
+        </div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-section">
+        <h2>🎯 Special Requests</h2>
+        <div class="form-group">
+          <label>Smoking Preference?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="smoke" checked /> 🚭 No Smoking</label>
+            <label><input type="radio" name="smoke" /> 🚬 Smoking</label>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+
+    <!-- Right Panel Summary -->
+    <div class="right-panel">
+      <div class="date-block">
+        <div class="date-box">
+          <h4 id="summaryCheckIn">--</h4>
+          <small>Check-in</small>
+        </div>
+        <div class="date-box">
+          <h4 id="summaryCheckOut">--</h4>
+          <small>Check-out</small>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3 id="summaryCategory">Room Category</h3>
+        <p id="summaryGuests">-- Guests</p>
+        <p><strong>INR <span id="roomPrice">0</span></strong></p>
+      </div>
+
+      <div class="total-payable">
+        Amount Payable: INR <span id="totalPayable">0</span>
+      </div>
+
+      <!-- Payment Section -->
+<div style="margin-top: 30px; background: #f8f8f8; padding: 15px; border-radius: 8px;">
+  <h3>🔐 Complete Payment</h3>
+  <p>Scan this UPI QR using GPay, PhonePe, or Paytm:</p>
+  <img src="/images/upi.jpg" width="200" alt="Scan to Pay" />
+
+  <p style="margin-top: 20px;">After payment, enter your UPI Reference ID below:</p>
+  <input type="text" id="upiRefId" placeholder="Enter UPI Ref ID" 
+         style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc;" />
+
+  <button onclick="confirmUPIPayment()" 
+          style="background: #2e7d32; color: white; padding: 10px 16px; border: none; border-radius: 6px;">
+    Confirm Payment
+  </button>
+
+  <p id="upiStatus" style="margin-top: 10px; font-weight: bold; color: green;"></p>
+</div>
+
+      <button class="book-btn">BOOK NOW</button>
+
+      
+
+    </div>
+  </div>
+
+<script>
+  async function confirmUPIPayment() {
+  const bookingId = localStorage.getItem('latestBookingId'); // Set this after booking if you want
+  const refId     = document.getElementById('upiRefId').value;
+  const statusMsg = document.getElementById('upiStatus');
+
+  if (!refId) {
+    statusMsg.style.color = 'red';
+    statusMsg.textContent = "❌ Please enter UPI Ref ID";
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/payment/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bookingId, refId })
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      statusMsg.style.color = 'green';
+      statusMsg.textContent = data.message || "✅ Payment confirmed!";
+    } else {
+      statusMsg.style.color = 'red';
+      statusMsg.textContent = data.error || "❌ Payment confirmation failed.";
+    }
+  } catch (err) {
+    statusMsg.style.color = 'red';
+    statusMsg.textContent = "❌ Server error. Try again.";
+  }
+}
+/* ---------- helper: safe text setter ---------- */
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+/* ---------- live billing / validation ---------- */
+async function updateBilling() {
+  const category   = document.getElementById('roomCategory').value;
+  const roomCount  = +document.getElementById('roomCount').value || 0;
+  const guestCount = +document.getElementById('guestCount').value || 0;
+  const checkIn    = document.getElementById('checkInDate').value;
+  const checkOut   = document.getElementById('checkOutDate').value;
+
+  /* run ONLY when every critical field is filled */
+  if (
+    !category || category === 'Select Category' ||
+    !roomCount || !guestCount || !checkIn || !checkOut
+  ) { return; }
+
+  try {
+    /* 1️⃣ fetch price + guest-capacity from DB */
+    const res  = await fetch(`/api/inventory/get-price?category=${encodeURIComponent(category)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Server error');
+
+    const pricePerRoom   = data.price;           // ₹
+    const guestsPerRoom  = data.guestsPerRoom;   // e.g. 3
+    const maxGuests      = guestsPerRoom * roomCount;
+
+    /* 2️⃣ guest-limit check */
+    if (guestCount > maxGuests) {
+      alert(`❌ Max ${guestsPerRoom} guest(s) allowed per room.\nSelected guests: ${guestCount}\nWith ${roomCount} room(s) maximum allowed: ${maxGuests}`);
+      setText('totalPayable', '0');
+      return;
+    }
+
+    /* 3️⃣ price calculation */
+    const subTotal = pricePerRoom * roomCount;
+    const tax      = Math.round(subTotal * 0.12);   // 12 % GST
+    const grand    = subTotal + tax;
+
+    /* 4️⃣ inject into summary */
+    setText('summaryCheckIn',  checkIn);
+    setText('summaryCheckOut', checkOut);
+    setText('summaryCategory', category);
+    setText('summaryGuests',   `${guestCount} Guest(s)`);
+    setText('roomPrice',       pricePerRoom);
+    setText('totalPayable',    grand);
+
+  } catch (err) {
+    console.error('Billing Error:', err);
+    alert(err.message);
+  }
+}
+
+/* ---------- BOOK NOW handler (unchanged) ---------- */
+async function submitBooking() {
+  const bookingData = {
+    email:      document.querySelector('input[type="email"]').value,
+    mobile:     document.querySelector('input[placeholder="+91"]').value,
+    title:      document.querySelector('input[name="title"]:checked').nextSibling.nodeValue.trim(),
+    firstName:  document.querySelector('input[placeholder="First Name"]').value,
+    lastName:   document.querySelector('input[placeholder="Last Name"]').value,
+    checkInDate:    document.getElementById('checkInDate').value,
+    checkOutDate:   document.getElementById('checkOutDate').value,
+    guestCount: +document.getElementById('guestCount').value,
+    roomCategory: document.getElementById('roomCategory').value,
+    roomCount:  +document.getElementById('roomCount').value
+  };
+
+  try {
+    const res = await fetch('/api/booking/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bookingData)
+    });
+
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Booking failed');
+
+    alert(`✅ Booking successful!\nBooking ID: ${result.bookingId}`);
+
+   // ✅ Save for UPI confirmation
+localStorage.setItem('latestBookingId', result.bookingId);
+
+  } catch (err) {
+    alert('❌ ' + err.message);
+  }
+}
+
+/* ---------- wire events (no inline onchange needed) ---------- */
+['checkInDate','checkOutDate','guestCount','roomCategory','roomCount']
+  .forEach(id => document.getElementById(id).addEventListener('change', updateBilling));
+
+document.querySelector('.book-btn').addEventListener('click', submitBooking);
+
+
+
+</script>
+
+</body>

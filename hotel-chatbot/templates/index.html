@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Inn Chatbot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #fdfdfd;
+    }
+
+    .chat-wrapper {
+      max-width: 950px;
+      margin: 40px auto;
+      background: #fffaf5;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      overflow: hidden;
+      border: 1px solid #e5d7c2;
+    }
+
+    .chatbox {
+      flex: 2;
+      padding: 20px 25px;
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+      overflow-y: auto;
+      border-right: 1px solid #ebd9c4;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 12px 0;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .message.user {
+      text-align: right;
+      color: #795548;
+    }
+
+    .message.bot {
+      text-align: left;
+      color: #333;
+    }
+
+    .button-container {
+      flex: 1;
+      background: #fefaf6;
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .button {
+      width: 180px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(to right, #a67c52, #d2b48c);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      background: linear-gradient(to right, #8d6e4f, #bfa07a);
+      transform: scale(1.04);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 26px;
+      color: #5d4037;
+      margin-top: 30px;
+    }
+
+    .chatbox::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chatbox::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+
+    .chatbox::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Hotel Inn Chatbot</h2>
+
+<div class="chat-wrapper">
+  <div class="chatbox">
+    <div class="messages" id="chatbox">
+      <div class="message bot"><strong>Bot:</strong> Welcome to Hotel Inn! How may I assist you today?</div>
+    </div>
+  </div>
+
+  <div class="button-container" id="button-container">
+    <button class="button" onclick="sendMessage('Room Types')">ROOM TYPES</button>
+    <button class="button" onclick="sendMessage('Facilities')">FACILITIES</button>
+    <button class="button" onclick="sendMessage('Check In check Out')">CHECK IN CHECK OUT</button>
+    <button class="button" onclick="sendMessage('Booking Help')">BOOKING HELP</button>
+  </div>
+</div>
+
+<script>
+  async function sendMessage(input) {
+    const chatbox = document.getElementById('chatbox');
+    const buttonContainer = document.getElementById('button-container');
+
+    // Add user message
+    const userMessage = document.createElement('div');
+    userMessage.className = 'message user';
+    userMessage.innerHTML = `<strong>You:</strong> ${input}`;
+    chatbox.appendChild(userMessage);
+
+    try {
+      const response = await fetch("http://127.0.0.1:5000/get-response", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input })
+      });
+
+      const data = await response.json();
+
+      // Add bot reply
+      const botMessage = document.createElement('div');
+      botMessage.className = 'message bot';
+      botMessage.innerHTML = `<strong>Bot:</strong> ${data.reply}`;
+      chatbox.appendChild(botMessage);
+
+      // Update buttons if options are sent
+      buttonContainer.innerHTML = '';
+      if (data.options && Array.isArray(data.options)) {
+        data.options.forEach(option => {
+          const button = document.createElement('button');
+          button.className = 'button';
+          button.textContent = option;
+          button.onclick = () => sendMessage(option);
+          buttonContainer.appendChild(button);
+        });
+      }
+    } catch (error) {
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'message bot';
+      errorMsg.innerHTML = `<strong>Bot:</strong> Sorry, there was a problem processing your request.`;
+      chatbox.appendChild(errorMsg);
+    }
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

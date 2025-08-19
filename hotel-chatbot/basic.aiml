@@ -1,0 +1,27 @@
+<aiml version="1.0.1" encoding="UTF-8">
+  <category>
+    <pattern>ROOM TYPES</pattern>
+    <template>We offer: Deluxe Room, Family Room, Non-AC Room, Pet-friendly Room.</template>
+  </category>
+
+  <category>
+    <pattern>FACILITIES</pattern>
+    <template>We offer free Wi-Fi, parking, 24x7 room service, and a rooftop restaurant. </template>
+  </category>
+
+  <category>
+    <pattern>CHECK IN CHECK OUT</pattern>
+    <template>Check-in: 12:00 PM, Check-out: 11:00 AM. Early check-in available on request. </template>
+  </category>
+
+  <category>
+    <pattern>BOOKING HELP</pattern>
+    <template>You can book via our website or call us at +91-9876543210.</template>
+  </category>
+
+  <category>
+    <pattern>THANK YOU</pattern>
+    <template>Thank you for visiting Hotel Inn!</template>
+  </category>
+
+</aiml>

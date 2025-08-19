@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel In</title>
+</head>
+
+<body>
+  <header class="main-header">
+    <div class="left-section">
+      <div class="logo">Hotel In</div>
+    </div>
+
+    <div class="right-section">
+      <nav class="nav-container">
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#room">Room</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#policies">Policies</a></li>
+          <li><a href="#facilities-section">Facilities</a></li>
+          <li><a href="#reviews-section">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <div class="auth-buttons">
+        <button id="signupBtn">Sign Up</button>
+        <button id="openLoginBtn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Signup Form</h2>
+      <form id="signupForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Phone No</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="">Select role</option>
+          <option value="guest">Guest</option>
+          <option value="staff">Staff</option>
+        </select>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add login modal HTML somewhere in your index.html -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span id="closeLogin" class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="loginEmail" placeholder="Email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit" class="submit-btn">Login</button>
+
+        <!-- 🔗 Forgot password link -->
+        <div style="text-align: right; margin-top: 10px;">
+          <a href="/forgot-password.html" style="font-size: 14px; color: #b28a5d; text-decoration: none;">
+            Forgot Password?
+          </a>
+        </div>
+      </form>
+      <p id="loginError" style="color:red;"></p>
+    </div>
+  </div>
+
+  <!-- <div class="section-nav">
+    <button class="Help-desk-btn" onclick="openChat()">Help Desk</button>
+  </div> -->
+
+  <!-- Chatbot Modal -->
+  <div id="chatModal" class="chat-modal">
+    <div class="chat-wrapper">
+      <div class="chatbox">
+        <div class="messages" id="chatbox">
+          <div class="message bot"><strong>Bot:</strong> Welcome to Hotel Inn! How may I assist you today?</div>
+        </div>
+      </div>
+      <div class="button-container" id="button-container">
+        <button class="button" onclick="sendMessage('Room Types')">Room Types</button>
+        <button class="button" onclick="sendMessage('Facilities')">Facilities</button>
+        <button class="button" onclick="sendMessage('Check In-check Out')">Check In / Out</button>
+        <button class="button" onclick="sendMessage('Booking Help')">Booking Help</button>
+      </div>
+      <button class="close-btn" onclick="closeChat()">×</button>
+    </div>
+  </div>
+
+  <div class="carousel-container">
+    <div class="carousel-slide fade">
+      <img src="images/slide5.avif" alt="Room 1">
+    </div>
+    <div class="carousel-slide fade">
+      <img src="images/slide2.jpg" alt="Room 2">
+    </div>
+    <div class="carousel-slide fade active">
+      <img src="images/slide3.avif" alt="Room 3">
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+    <button class="help-desk-btn" onclick="openChat()">Help Desk</button>
+
+    <div class="availability-bar">
+      <div class="availability-field">
+        <label>Category</label>
+        <select id="roomCategory">
+          <option value="Premium Room">Premium Room</option>
+          <option value="Executive Room">Executive Room</option>
+          <option value="Suites Room">Suites Room</option>
+          <option value="Family Room">Family Room</option>
+          <option value="Non-AC Room">Non-AC Room</option>
+          <option value="Twin Bed Room">Twin Bed Room</option>
+        </select>
+      </div>
+      <div class="availability-field">
+        <label>Check-in</label>
+        <input type="date" id="checkInDate" required />
+      </div>
+
+      <div class="availability-field">
+        <label>Check-out</label>
+        <input type="date" id="checkOutDate" required />
+      </div>
+
+      <div class="availability-field">
+        <label>Guests</label>
+        <input type="number" id="guestCount" placeholder="Guests" required />
+      </div>
+
+      <button class="availability-btn" onclick="checkAvailability()">Check Availability</button>
+
+      <div id="availabilityResult" class="availability-result-box"></div>
+    </div>
+  </div>
+  <div class="ribbon-container">
+    <div class="ribbon-text">
+      Book Direct & Get Discounts on Rooms, Dining and Experiences
+    </div>
+  </div>
+
+  <section id="overview" class="fade-in-section ">
+    <div class="image-container ">
+      <h2>Overview</h2>
+      <img src="images/slide1.jpg" alt="Overview Image">
+    </div>
+    <div class="text-container">
+      <p>
+        Hotel Inn, a premium boutique hotel, is thoughtfully designed to offer a blend of modern comfort and timeless
+        charm. Emphasizing sustainable hospitality, the property seamlessly integrates contemporary luxury with locally
+        inspired architecture. Conveniently located near the city center, it provides easy access to popular
+        attractions, cultural landmarks, and vibrant marketplaces.
+        Whether you're looking for spacious rooms, delightful cuisine, recreational activities, warm hospitality, or
+        memorable experiences, Hotel Inn is the perfect place to begin your journey and discover the essence of the
+        city.
+      </p>
+    </div>
+  </section>
+
+  <section id="room">
+    <h2>Rooms</h2>
+    <div class="room-cards">
+      <!-- Room 1 -->
+      <a href="premium-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s1.jpg" alt="Premium Room">
+          <div class="room-info">
+            <h3>Premium Room</h3>
+            <div class="icons">
+              <i class="fa fa-bed"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Room 2 -->
+      <a href="executive-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s2.jpg" alt="Executive Room">
+          <div class="room-info">
+            <h3>Executive Room</h3>
+            <div class="icons">
+              <i class="fa fa-bed"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-door-closed"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Room 3 -->
+      <a href="suite-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s3.jpg" alt="Suites Room">
+          <div class="room-info">
+            <h3>Suites Room</h3>
+            <div class="icons">
+              <i class="fa fa-couch"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Room 4: Family Room -->
+      <a href="family-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s4.jpg" alt="Family Room">
+          <div class="room-info">
+            <h3>Family Room</h3>
+            <div class="icons">
+              <i class="fa fa-users"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Room 5: Non-AC Room -->
+      <a href="non-ac-room.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s5.png" alt="Non-AC Room">
+          <div class="room-info">
+            <h3>Non-AC Room</h3>
+            <div class="icons">
+              <i class="fa fa-fan"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Room 6: Standard twin bed Room -->
+      <a href="twin-bed.html" class="room-link">
+        <div class="room-card">
+          <div class="reserve-tag">RESERVE</div>
+          <img src="images/s6.jpg" alt="twin bed Room">
+          <div class="room-info">
+            <h3>Standard twin-bed Room</h3>
+            <div class="icons">
+              <i class="fa fa-bed"></i>
+              <i class="fa fa-bed"></i>
+              <i class="fa fa-car"></i>
+              <i class="fa fa-phone"></i>
+              <i class="fa fa-wifi"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <!-- Left Section -->
+      <div class="left-section">
+        <div class="stars">★★★★★</div>
+        <div class="label">Experience At Hotel Inn</div>
+        <h1>Hotel Inn Services</h1>
+        <p>The Hotel Inn is the best hotel in Delhi, offering exceptional hotel service and a luxurious boutique stay.
+        </p>
+        <p>Rated 4.5 stars by travelers, it is highly recommended for those seeking a memorable and indulgent experience
+          in the town.</p>
+
+        <div class="reservation">
+          <div class="reservation-icon">📞</div>
+          <div>
+            <div class="reservation-text">Reservation</div>
+            <div class="reservation-text">+91-1200120000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="right-section">
+        <!-- Dining Card -->
+        <div class="card">
+          <img src="images/d1.jpg" alt="Dining">
+          <div class="card-content">
+            <h3>Dining</h3>
+            <p>Serving a wide range of culinary delights, from wood fired pizzas to traditional Indian dishes.</p>
+
+          </div>
+        </div>
+
+        <!-- Wellness Card -->
+        <div class="card">
+          <img src="images/sw.jpeg" alt="Wellness">
+          <div class="card-content">
+            <h3>Wellness</h3>
+            <p>Practice self-care with holistic treatments to rejuvenate your senses.</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities-section">
+    <h2>Hotel Facilities</h2>
+    <p>Hotel Inn is a boutique hotel offering a unique blend of charming architecture, modern comfort, and warm
+      hospitality. Thoughtfully designed for travelers seeking relaxation and cultural immersion, Hotel Inn combines
+      timeless elegance with personalized service, making it the perfect retreat in the heart of the city.</p>
+
+    <div class="facilities-grid">
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-plane-departure"></i></div>
+        <div class="facility-title">Travel Desk</div>
+        <div class="facility-description">Experience seamless travel as you tour the city and its surroundings.</div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-car"></i></div>
+        <div class="facility-title">Private Parking</div>
+        <div class="facility-description">Secure private parking and driver accommodation (on chargeable basis) &
+          complimentary food in the staff cafeteria.</div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-concierge-bell"></i></div>
+        <div class="facility-title">Room Service</div>
+        <div class="facility-description">Savour delectable meals delivered to your room.</div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-swimmer"></i></div>
+        <div class="facility-title">Swimming Pool</div>
+        <div class="facility-description">Splash into the infinity edge pool and admire the breath-taking views.</div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-wifi"></i></div>
+        <div class="facility-title">Fibre Internet</div>
+        <div class="facility-description">Stay connected with our high-speed fibre internet, ensuring uninterrupted work
+          and entertainment.</div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon"><i class="fas fa-utensils"></i></div>
+        <div class="facility-title">Fine Dining</div>
+        <div class="facility-description">Enjoy our unique rooftop dining experience, celebrating global flavors and
+          local culinary traditions.</div>
+      </div>
+    </div>
+  </section>
+  <section id="Policies">
+    <h2>Policies</h2>
+    <p><strong>Check-in:</strong> 2 PM &nbsp;&nbsp; <strong>Check-out:</strong> 11 AM</p>
+    <ul style="text-align:left; display:inline-block;">
+      <li><strong>Couple, Bachelor Rules</strong> <span
+          style="color: red; border: 1px solid red; padding: 2px 6px; border-radius: 10px;">COUPLE FRIENDLY</span></li>
+      <li>Unmarried couples/guests with Local IDs are allowed.</li>
+      <li>Passport, Aadhar, Driving License and Govt. ID are accepted as ID proof(s)</li>
+      <li>Pets are not allowed</li>
+      <li>Outside food is not allowed</li>
+      <li>Smoking within the premises is not allowed</li>
+    </ul>
+    <div class="rules-buttons">
+      <button onclick="openModal('mustread')">Must Read Rules</button>
+      <button onclick="openModal('guest')">Guest Profile</button>
+      <button onclick="openModal('hourly')">Guest Profile (Hourly)</button>
+      <button onclick="openModal('idproof')">ID Proof</button>
+      <button onclick="openModal('smoking')">Smoking/Alcohol</button>
+      <button onclick="openModal('food')">Food Arrangement</button>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="rulesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>House Rules & Information</h2>
+
+      <div class="tab-menu">
+        <button class="tab-link active" data-tab="mustread" onclick="switchTab('mustread')">MUST READ RULES</button>
+        <button class="tab-link" data-tab="guest" onclick="switchTab('guest')">GUEST PROFILE</button>
+        <button class="tab-link" data-tab="hourly" onclick="switchTab('hourly')">GUEST PROFILE (HOURLY)</button>
+        <button class="tab-link" data-tab="idproof" onclick="switchTab('idproof')">ID PROOF</button>
+        <button class="tab-link" data-tab="smoking" onclick="switchTab('smoking')">SMOKING/ALCOHOL</button>
+        <button class="tab-link" data-tab="food" onclick="switchTab('food')">FOOD ARRANGEMENT</button>
+      </div>
+
+      <div class="tab-content active" id="mustread">
+        <h3>Must Read Rules</h3>
+        <ul>
+          <li>Passport, Aadhar, Driving License and Govt. ID are accepted as ID proof(s)</li>
+          <li>Pets are not allowed</li>
+          <li>Outside food is not allowed</li>
+          <li>Smoking within the premises is not allowed</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="guest">
+        <h3>Guest Profile</h3>
+        <ul>
+          <li>Unmarried couples allowed</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="hourly">
+        <h3>Guest Profile (Hourly)</h3>
+        <ul>
+          <li>Unmarried couples are not allowed in hourly stay rooms</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="idproof">
+        <h3>ID Proof Related</h3>
+        <ul>
+          <li>Passport, Aadhar, Driving License and Govt. ID are accepted as ID proof(s)</li>
+          <li>Local IDs are allowed</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="smoking">
+        <h3>Smoking/Alcohol Consumption Rules</h3>
+        <ul>
+          <li>There are no restrictions on alcohol consumption</li>
+          <li>Smoking within the premises is not allowed</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="food">
+        <h3>Food Arrangement</h3>
+        <ul>
+          <li>Non-veg food is allowed</li>
+          <li>Outside food is not allowed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="location">
+    <div class="location-container">
+      <div class="map-box">
+        <h2>Location</h2>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.1014958475816!2d85.16293859999999!3d25.601543400000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed5893fa990b27%3A0x7f9add5080e817d1!2sGaurav%20Hotel!5e0!3m2!1sen!2sin!4v1750503991454!5m2!1sen!2sin"
+          width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="sidebar-box">
+        <div class="accordion">
+          <button class="accordion-btn">📍 Key Landmarks</button>
+          <div class="accordion-content">
+            <ul>
+              <li>Jain Temples</li>
+              <li>Salim Singh Ki Haveli</li>
+              <li>Patwon Ki Haveli</li>
+            </ul>
+          </div>
+
+          <button class="accordion-btn">🚉 Transport</button>
+          <div class="accordion-content">
+            <ul>
+              <li>Jaisalmer Railway Station</li>
+              <li>Jaisalmer Airport</li>
+            </ul>
+          </div>
+
+          <button class="accordion-btn">📌 Other Landmarks</button>
+          <div class="accordion-content">
+            <ul>
+              <li>Gadisar Lake</li>
+              <li>Desert Cultural Centre</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews-section">
+    <h2>What Our Guests Say</h2>
+    <div class="swiper reviewSwiper">
+      <div class="swiper-wrapper">
+
+        <!-- Review Card 1 -->
+        <div class="swiper-slide review-card">
+          <p>"The staff was very courteous, and the rooms were spotless. Will definitely return!"</p>
+          <h4>– Riya Sharma</h4>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+
+        <!-- Review Card 2 -->
+        <div class="swiper-slide review-card">
+          <p>"Amazing ambiance, delicious breakfast, and a beautiful view from the balcony."</p>
+          <h4>– Arjun Mehta</h4>
+          <div class="stars">⭐⭐⭐⭐</div>
+        </div>
+
+        <!-- Review Card 3 -->
+        <div class="swiper-slide review-card">
+          <p>"Perfect for weekend getaways. Peaceful environment and top-notch service."</p>
+          <h4>– Kavita Sen</h4>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+
+        <div class="swiper-slide review-card">
+          <p>"Amazing ambiance, delicious breakfast, and a beautiful view from the balcony."</p>
+          <h4>– Arjun Mehta</h4>
+          <div class="stars">⭐⭐⭐⭐</div>
+        </div>
+
+        <div class="swiper-slide review-card">
+          <p>"Amazing ambiance, delicious breakfast, and a beautiful view from the balcony."</p>
+          <h4>– Arjun Mehta</h4>
+          <div class="stars">⭐⭐⭐⭐</div>
+        </div>
+
+        <!-- Add more reviews as needed -->
+      </div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+
+
+
+  <footer style="background-color: #1f1f1f; color: white; padding: 60px 20px; font-family: sans-serif;">
+    <div
+      style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto; gap: 40px;">
+      <!-- Hotel Description -->
+      <div style="flex: 1 1 300px;">
+        <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">Hotel Inn</h2>
+        <p style="color: #ccc; line-height: 1.6;">
+          Hotel Inn, a blend of luxury and tradition located in the heart of the city and offering unmatched hospitality
+          and timeless memories, is the best boutique hotel in Jaisalmer.
+        </p>
+        <hr style="border-color: #6f6f6f; margin: 20px 0;">
+        <!-- Social Icons -->
+        <div style="display: flex; gap: 15px;">
+          <a href="https://facebook.com" target="_blank"
+            style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/facebook--v1.png" />
+          </a>
+          <a href="https://instagram.com" target="_blank"
+            style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/instagram-new.png" />
+          </a>
+          <a href="https://wa.me/1234567890" target="_blank"
+            style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/whatsapp.png" />
+          </a>
+          <a href="https://tripadvisor.com" target="_blank"
+            style="background: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="https://img.icons8.com/ios-filled/24/000000/tripadvisor.png" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div style="flex: 1 1 200px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">Quick Links</h3>
+        <ul style="list-style: none; padding: 0; color: #ccc;">
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Terms & Conditions</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Privacy Policy</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Cancellation & Refund</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Disclaimer</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Email Subscription -->
+      <div style="flex: 1 1 300px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">You’ve Any Question?</h3>
+        <p style="color: #ccc; margin-bottom: 15px;">Sign up now to get daily latest news & updates from us</p>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div
+      style="margin-top: 40px; text-align: center; font-size: 14px; color: #aaa; border-top: 1px solid #333; padding-top: 20px;">
+      © 2024 Hotel Inn. All Rights Reserved.
+      <br>
+      <span style="font-size: 13px;">By: Indi Authority Marketing</span>
+    </div>
+  </footer>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<script>
+  let slideIndex = 0;
+  let slides = document.getElementsByClassName("carousel-slide");
+  let timer;
+
+  function showSlides() {
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+    slides[slideIndex - 1].style.display = "block";
+    timer = setTimeout(showSlides, 2500); // Change every 2.5 seconds
+  }
+
+  function plusSlides(n) {
+    clearTimeout(timer);
+    slideIndex += n - 1;
+    showSlides();
+  }
+
+  document.querySelector('.carousel-container').addEventListener('mouseover', () => clearTimeout(timer));
+  document.querySelector('.carousel-container').addEventListener('mouseleave', showSlides);
+
+  showSlides(); // Start slideshow
+
+  const accBtns = document.querySelectorAll('.accordion-btn');
+
+  accBtns.forEach((btn) => {
+    btn.addEventListener('click', function () {
+      const content = this.nextElementSibling;
+      const isActive = content.style.display === 'block';
+
+      // Collapse all
+      document.querySelectorAll('.accordion-content').forEach(el => el.style.display = 'none');
+
+      // Toggle current
+      content.style.display = isActive ? 'none' : 'block';
+    });
+  });
+  function toggleMenu() {
+    document.querySelector('.nav-links').classList.toggle('show');
+  }
+
+  function openModal(tabId) {
+    document.getElementById("rulesModal").style.display = "block";
+    switchTab(tabId);
+  }
+
+  function closeModal() {
+    document.getElementById("rulesModal").style.display = "none";
+  }
+
+  function switchTab(tabId) {
+    // Hide all tab content
+    document.querySelectorAll(".tab-content").forEach(content => {
+      content.classList.remove("active");
+    });
+
+    // Remove active class from all tab buttons
+    document.querySelectorAll(".tab-link").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    // Show the selected tab
+    document.getElementById(tabId).classList.add("active");
+    document.querySelector(`.tab-link[data-tab="${tabId}"]`).classList.add("active");
+  }
+
+  // Close modal when clicking outside modal-content
+  window.onclick = function (event) {
+    const modal = document.getElementById("rulesModal");
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
+
+
+  // check availability
+  async function checkAvailability() {
+    const category = document.getElementById('roomCategory').value;
+    const checkIn = document.getElementById('checkInDate').value;
+    const checkOut = document.getElementById('checkOutDate').value;
+    const guests = document.getElementById('guestCount').value;
+
+    const res = await fetch('/api/booking/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category, checkIn, checkOut, guests })
+    });
+
+    const data = await res.json();
+    const resultBox = document.getElementById('availabilityResult');
+
+    if (!res.ok) {
+      resultBox.textContent = data.error || 'Error checking availability.';
+    } else {
+      resultBox.textContent = data.available
+        ? `✅ ${category} is available!`
+        : `❌ ${category} is not available.`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // === Signup Modal ===
+    const signupModal = document.getElementById("signupModal");
+    const signupBtn = document.getElementById("signupBtn"); // Add this button in HTML
+    const closeSignup = document.getElementById("closeModal");
+
+    if (signupBtn && signupModal) {
+      signupBtn.onclick = () => signupModal.style.display = "block";
+    }
+
+    if (closeSignup) {
+      closeSignup.onclick = () => signupModal.style.display = "none";
+    }
+
+    // === Login Modal ===
+    const loginModal = document.getElementById("loginModal");
+    const openLoginBtn = document.getElementById("openLoginBtn"); // Add this button in HTML
+    const closeLogin = document.getElementById("closeLogin");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    if (openLoginBtn && loginModal) {
+      openLoginBtn.onclick = () => loginModal.style.display = "block";
+    }
+
+    if (closeLogin) {
+      closeLogin.onclick = () => loginModal.style.display = "none";
+    }
+
+    window.onclick = (event) => {
+      if (event.target === signupModal) signupModal.style.display = "none";
+      if (event.target === loginModal) loginModal.style.display = "none";
+    };
+
+    // Signup Form Submit
+    document.getElementById("signupForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        name: e.target.name.value,
+        email: e.target.email.value,
+        phone: e.target.phone.value,
+        password: e.target.password.value,
+        role: e.target.role.value,
+      };
+
+      try {
+        const response = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert('Signup successful!');
+          signupModal.style.display = "none";
+          e.target.reset();
+        } else {
+          alert('Signup failed: ' + result.message);
+        }
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    };
+
+    // Login Form Submit
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          loginError.textContent = data.error || 'Login failed';
+          return;
+        }
+
+        // ✅ Store userId in localStorage
+        localStorage.setItem('userId', data.user._id);
+        alert('Login successful! Welcome ' + data.user.name);
+        loginModal.style.display = 'none';
+
+        if (data.user.role === 'guest') {
+          window.location.href = '/guest-dashboard.html';
+        } else if (data.user.role === 'staff') {
+          localStorage.setItem('userId', data.user.id);
+          window.location.href = '/staff1-dashboard.html';
+        } else {
+          loginError.textContent = 'Unknown user role!';
+        }
+      } catch (err) {
+        loginError.textContent = 'Server error';
+      }
+    };
+
+    // === Help Desk Chatbot ===
+    window.openChat = function () {
+      document.getElementById("chatModal").style.display = "flex";
+    };
+
+    window.closeChat = function () {
+      document.getElementById("chatModal").style.display = "none";
+    };
+
+    window.sendMessage = async function (input) {
+      const chatbox = document.getElementById('chatbox');
+      const buttonContainer = document.getElementById('button-container');
+
+      const userMessage = document.createElement('div');
+      userMessage.className = 'message user';
+      userMessage.innerHTML = `<strong>You:</strong> ${input}`;
+      chatbox.appendChild(userMessage);
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/get-response", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: input })
+        });
+
+        const data = await response.json();
+
+        const botMessage = document.createElement('div');
+        botMessage.className = 'message bot';
+        botMessage.innerHTML = `<strong>Bot:</strong> ${data.reply}`;
+        chatbox.appendChild(botMessage);
+
+        buttonContainer.innerHTML = '';
+        if (data.options && Array.isArray(data.options)) {
+          data.options.forEach(option => {
+            const button = document.createElement('button');
+            button.className = 'button';
+            button.textContent = option;
+            button.onclick = () => sendMessage(option);
+            buttonContainer.appendChild(button);
+          });
+        }
+      } catch (error) {
+        const errorMsg = document.createElement('div');
+        errorMsg.className = 'message bot';
+        errorMsg.innerHTML = `<strong>Bot:</strong> Sorry, something went wrong.`;
+        chatbox.appendChild(errorMsg);
+      }
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+    };
+  });
+
+  // Check availability function from your code
+  async function checkAvailability() {
+    console.log("Check Availability clicked"); // Debug line
+    const category = document.getElementById('roomCategory').value;
+    const checkIn = document.getElementById('checkInDate').value;
+    const checkOut = document.getElementById('checkOutDate').value;
+    const guests = document.getElementById('guestCount').value;
+
+    const res = await fetch('/api/booking/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        roomCategory: category,
+        checkInDate: checkIn,
+        checkOutDate: checkOut
+      })
+    });
+    const data = await res.json();
+    const resultBox = document.getElementById('availabilityResult');
+
+    if (!res.ok) {
+      resultBox.textContent = data.error || 'Error checking availability.';
+      resultBox.style.color = 'red';
+    } else {
+      resultBox.textContent = data.available
+        ? `✅ ${category} is available!`
+        : `❌ ${category} is not available.`;
+      resultBox.style.color = data.available ? 'green' : 'red';
+    }
+  }
+
+  const reviewSwiper = new Swiper('.reviewSwiper', {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    slidesPerView: 1,
+    spaceBetween: 20,
+    centeredSlides: true,
+    speed: 600,
+    breakpoints: {
+      768: {
+        slidesPerView: 1,
+        centeredSlides: true,
+        spaceBetween: 30
+      },
+      1024: {
+        slidesPerView: 1,
+        centeredSlides: true
+      }
+    }
+  });
+
+</script>
+
+</html>

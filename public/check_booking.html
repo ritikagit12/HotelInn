@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Check Bookings</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #f3eee7;
+      padding: 20px;
+      border-right: 2px solid #d3cfc9;
+      height: 100vh;
+    }
+
+    .sidebar h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #5e422e;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 10px 0;
+      padding: 8px 12px;
+      background-color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar li:hover {
+      background-color: #e0d5c4;
+      color: #000;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .booking-card {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-left: 5px solid #b28a5d;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #searchInput {
+      padding: 10px;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .confirm-btn {
+      background-color: #b28a5d;
+      color: white;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .confirm-btn:hover {
+      background-color: #9c744f;
+      transform: translateY(-1px);
+    }
+
+    .confirm-btn:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>Room Categories</h3>
+      <ul>
+        <li onclick="loadBookings('Premium Room')">Premium Room</li>
+        <li onclick="loadBookings('Executive Room')">Executive Room</li>
+        <li onclick="loadBookings('Family Room')">Family Room</li>
+        <li onclick="loadBookings('Twin-Bed Room')">Twin Bed</li>
+        <li onclick="loadBookings('Non-AC Room')">Non AC</li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2 id="section-title">Select a room category to view bookings</h2>
+
+      <input type="text" id="searchInput" placeholder="Search by name, email or mobile..." oninput="filterBookings()"
+        style="display: none;" />
+
+      <div id="bookingDetails"></div>
+    </div>
+  </div>
+
+  <script>
+    let allBookings = [];
+
+    async function loadBookings(category) {
+      const container = document.getElementById('bookingDetails');
+      const title = document.getElementById('section-title');
+      const searchInput = document.getElementById('searchInput');
+
+      title.textContent = `Bookings for ${category}`;
+      container.innerHTML = `<p>Loading bookings for ${category}...</p>`;
+      searchInput.value = '';
+      searchInput.style.display = 'block';
+
+      try {
+        const res = await fetch(`/api/booking/category/${encodeURIComponent(category)}`);
+        const data = await res.json();
+        allBookings = data;
+
+        if (!data.length) {
+          container.innerHTML = `<p>No bookings found for ${category}.</p>`;
+          return;
+        }
+
+        renderBookings(data);
+      } catch (err) {
+        container.innerHTML = `<p>Error loading bookings.</p>`;
+        console.error(err);
+      }
+    }
+
+    function renderBookings(bookings) {
+      const container = document.getElementById('bookingDetails');
+      container.innerHTML = '';
+      bookings.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'booking-card';
+        card.innerHTML = `
+        <h4>${b.title} ${b.firstName} ${b.lastName}</h4>
+        <p><strong>Email:</strong> ${b.email}</p>
+        <p><strong>Mobile:</strong> ${b.mobile}</p>
+        <p><strong>Check-In:</strong> ${new Date(b.checkInDate).toDateString()}</p>
+        <p><strong>Check-Out:</strong> ${new Date(b.checkOutDate).toDateString()}</p>
+        <p><strong>Guests:</strong> ${b.guestCount}</p>
+        <p><strong>Rooms Booked:</strong> ${b.roomCount}</p>
+        <p><strong>Total Amount:</strong> ₹${b.totalAmount}</p>
+        <button onclick="confirmBooking('${b._id}', '${b.email}', '${b.firstName}')" class="confirm-btn">
+  Confirm Booking
+</button>
+
+      `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterBookings() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = allBookings.filter(b =>
+        `${b.firstName} ${b.lastName}`.toLowerCase().includes(query) ||
+        b.email.toLowerCase().includes(query) ||
+        b.mobile.includes(query)
+      );
+      renderBookings(filtered);
+    }
+
+    async function confirmBooking(bookingId, email, name) {
+      try {
+        const res = await fetch('/api/booking/confirm', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ bookingId, email, name }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          alert('Booking confirmed and email sent to the user.');
+        } else {
+          alert('Error: ' + data.message);
+        }
+      } catch (error) {
+        console.error('Error confirming booking:', error);
+        alert('An error occurred while confirming the booking.');
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>

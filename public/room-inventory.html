@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Update Room Inventory</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f7f3;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      text-align: center;
+      color: #8c6239;
+      margin-bottom: 30px;
+      font-size: 26px;
+    }
+
+    .room-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.room-row label {
+  width: 150px;
+  font-weight: 600;
+}
+
+.room-row input {
+  padding: 8px 12px;
+  width: 180px;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.room-row button {
+  height: 40px;                /* Match input height */
+  padding: 0 16px;             /* Adjust horizontal padding */
+  display: flex;
+  align-items: center;         /* Vertically center text */
+  justify-content: center;
+  background-color: #b28a5d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+
+.room-row button:hover {
+  background-color: #926b3d;
+}
+
+    button[type="submit"] {
+      background-color: #b28a5d;
+      color: white;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: block;
+      margin: 30px auto 0;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #9e7247;
+    }
+
+    #responseMsg {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 16px;
+      color: green;
+    }
+
+    button[type="submit"] {
+  background-color: #b28a5d;
+  color: white;
+  padding: 10px 24px;
+  font-size: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  float: right;
+}
+
+    @media (max-width: 768px) {
+      .form-group input {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+ <div class="container">
+  <h3>Update Room Inventory</h3>
+
+  <form class="inventoryForm" data-type="Premium Room">
+    <div class="room-row">
+      <label>Premium Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+  <form class="inventoryForm" data-type="Executive Room">
+    <div class="room-row">
+      <label>Executive Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+  <form class="inventoryForm" data-type="Suites Room">
+    <div class="room-row">
+      <label>Suites Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+    <form class="inventoryForm" data-type="Family Room">
+    <div class="room-row">
+      <label>Family Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+  <form class="inventoryForm" data-type="Non-AC Room">
+    <div class="room-row">
+      <label>Non-AC Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+  <form class="inventoryForm" data-type="Twin Bed Room">
+    <div class="room-row">
+      <label>Twin Bed Room:</label>
+      <input type="number" name="totalRooms" placeholder="No. of Rooms" required>
+      <input type="number" name="guestsPerRoom" placeholder="Guests per Room" required>
+      <input type="number" name="pricePerRoom" placeholder="Price per Room" required>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+
+
+
+  <!-- Add similar forms for Family Room, Non-AC Room, Twin Bed Room -->
+
+  <p id="responseMsg"></p>
+</div>
+
+
+<script>
+  const forms = document.querySelectorAll('.inventoryForm');
+
+  forms.forEach(form => {
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+
+      const type = form.dataset.type;
+      const totalRooms = form.totalRooms.value;
+      const guestsPerRoom = form.guestsPerRoom.value;
+      const pricePerRoom = form.pricePerRoom.value;
+
+      try {
+        const res = await fetch('/api/inventory/set', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rooms: [{ type, totalRooms, guestsPerRoom, pricePerRoom }]
+          })
+        });
+
+        const data = await res.json();
+        document.getElementById('responseMsg').textContent = data.message || data.error;
+      } catch (err) {
+        console.error("Update failed", err);
+        document.getElementById('responseMsg').textContent = "Error updating inventory.";
+      }
+    };
+  });
+</script>
+
+</body>
+</html>

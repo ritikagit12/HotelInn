@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confirm Payment - Hotel In</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f7f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #6d4c41;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #8d6e63;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #6d4c41;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Confirm Your Payment</h2>
+
+    <input type="text" id="bookingId" placeholder="Enter Booking ID" />
+    <input type="text" id="refId" placeholder="Enter UPI Reference ID" />
+
+    <button onclick="submitPayment()">Submit</button>
+
+    <p id="message" class="message"></p>
+  </div>
+
+  <script>
+    // Prefill bookingId from URL param if present
+    const params = new URLSearchParams(window.location.search);
+    const bookingId = params.get('bookingId');
+    if (bookingId) {
+      document.getElementById('bookingId').value = bookingId;
+    }
+
+    async function submitPayment() {
+      const id = document.getElementById('bookingId').value.trim();
+      const ref = document.getElementById('refId').value.trim();
+      const msg = document.getElementById('message');
+      msg.textContent = '';
+      msg.className = 'message';
+
+      if (!id || !ref) {
+        msg.textContent = "Both fields are required.";
+        msg.classList.add('error');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/payment/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bookingId: id, refId: ref })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          msg.textContent = data.message || "✅ Payment confirmed!";
+          msg.classList.add('success');
+        } else {
+          msg.textContent = data.error || "❌ Could not confirm payment.";
+          msg.classList.add('error');
+        }
+
+      } catch (err) {
+        msg.textContent = "❌ Server error. Please try again.";
+        msg.classList.add('error');
+        console.error(err);
+      }
+    }
+  </script>
+
+</body>
+</html>
